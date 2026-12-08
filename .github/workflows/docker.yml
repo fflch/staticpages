@@ -9,9 +9,15 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    outputs:
+      image: ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
 
     steps:
       - name: Checkout Repository
@@ -37,9 +43,58 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+  deploy-pages:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract site from image
+        env:
+          IMAGE: ${{ needs.build-and-push.outputs.image }}
+        run: |
+          docker pull "$IMAGE"
+          cid=$(docker create "$IMAGE")
+          docker cp "$cid:/usr/share/nginx/html/." ./site
+          docker rm "$cid"
+
+          # Equivalente estático do /_sites/ (autoindex JSON do nginx)
+          mkdir -p site/_sites
+          find site -mindepth 1 -maxdepth 1 -type d -printf '%f\n' \
+            | jq -R '{name: ., type: "directory"}' | jq -s . \
+            > site/_sites/index.html
+          cat site/_sites/index.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

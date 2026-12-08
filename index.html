@@ -199,10 +199,10 @@
     <header class="header">
         <div class="header-container">
             <a href="https://www.fflch.usp.br">
-                <img src="/_assets/images/logo_fflch.png" alt="Faculdade de Filosofia, Letras e Ciências Humanas - FFLCH USP" class="img-fflch">
+                <img src="_assets/images/logo_fflch.png" alt="Faculdade de Filosofia, Letras e Ciências Humanas - FFLCH USP" class="img-fflch">
             </a>
             <a href="https://www.usp.br">
-                <img src="/_assets/images/usp.png" alt="Universidade de São Paulo - USP" class="img-usp">
+                <img src="_assets/images/usp.png" alt="Universidade de São Paulo - USP" class="img-usp">
             </a>
         </div>
     </header>
@@ -248,7 +248,7 @@
         document.getElementById('year').textContent = new Date().getFullYear();
 
         // Lista as subpastas a partir do autoindex JSON do nginx (ver .docker/nginx.conf)
-        fetch('/_sites/')
+        fetch('_sites/')
             .then(function (r) { return r.json(); })
             .then(function (entries) {
                 var list = document.getElementById('site-list');
@@ -267,7 +267,7 @@
                 sites.forEach(function (name) {
                     var li = document.createElement('li');
                     var a = document.createElement('a');
-                    a.href = '/' + encodeURIComponent(name) + '/';
+                    a.href = encodeURIComponent(name) + '/';
                     a.textContent = name;
                     li.appendChild(a);
                     list.appendChild(li);
