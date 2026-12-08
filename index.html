@@ -1,68 +1,283 @@
-<HTML>
-<HEAD>
-   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
-   <META NAME="GENERATOR" CONTENT="Mozilla/4.05 [en] (Win95; I) [Netscape]">
-   <META NAME="KEYWORDS" CONTENT="!!!!; Virgilio Pi�era; Virgilio Pi�era Llera; Virgilio; Pi�era; Llera; Pinera; Virgilio Pinera; Virgilio Pinera Llera; Poes�a Cubana; Poes�a de Cuba; Poesia de Cuba; Poesia Cubana; Cuban Poetry; Teatro Cubano; Teatro de Cuba; Pe�a Cubana; Pe�a de Cubana; Cuban Theater; Cuban Play; Escritor Cubano; Escritores Cubanos; Cuban Writer; Cuban Writers; !!!!;">
-   <TITLE>Virgilio Pi&ntilde;era Llera</TITLE>
-</HEAD>
-<BODY TEXT="#5B5504" BGCOLOR="#000000" LINK="#5B5504" VLINK="#5B5504" ALINK="#5B5504" BACKGROUND="index.jpg" NOSAVE>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Páginas Estáticas - FFLCH USP</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-<TABLE WIDTH=800><TR><TD>
+        :root {
+            --usp-blue: #273e74;
+            --usp-blue-hover: #1e3360;
+            --bg-light: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #6c757d;
+            --border-color: #e2e8f0;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
 
-<BR><FONT SIZE=+4><FONT FACE="CG Omega">&nbsp;</FONT><B><FONT FACE="Courier New,Courier">Virgilio
-Pi&ntilde;era</FONT></B></FONT>&nbsp;
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+3>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-*1912&nbsp; �1979</FONT></FONT></B>&nbsp;
-<BR><FONT SIZE=-2><FONT FACE="CG Omega">&nbsp;</FONT>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="presentacion.html">Presentaci&oacute;n</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="dossier.html">Introducci&oacute;n</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="ensayos.html">Ensayos</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="textos.html">Cuentos y Poemas</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="ineditos.html">In&eacute;ditos</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="cronologia.html">Cronolog&iacute;a</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="memorias.html">Memorias</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="imagens.html">Fotos y Registros</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="aurora.html">Revista Aurora</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="victrola.html">Revista
-Victrola</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="bibliografia.html">Bibliograf&iacute;a</A></FONT></FONT></B>
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="links.html">Otros
-Sitios de inter&eacute;s</A></FONT></FONT></B>&nbsp;
-<BR><B><FONT FACE="Courier New,Courier"><FONT SIZE=+1>&nbsp;&nbsp;<A HREF="assina.html">Libro de Visitantes</A></FONT></FONT></B>&nbsp;
-<BR><FONT FACE="Courier New,Courier"><FONT SIZE=-3>&nbsp;</FONT></FONT>
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-family);
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
 
-<TABLE WIDTH=420><TR><TD>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
 
-<DIV ALIGN=right><B><FONT FACE="Courier New,Courier"><FONT SIZE=-1>Organiza&ccedil;&atilde;o
-geral:</FONT></FONT></B></DIV>
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            border-bottom: 2px solid var(--border-color);
+            padding: 0.85rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1><A HREF="mailto:tbarreto@usp.br">Teresa
-Crist&oacute;fani Barreto</A></FONT></FONT></DIV>
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
 
-<DIV ALIGN=right><B><FONT FACE="Courier New,Courier"><FONT SIZE=-1>Apoio:</FONT></FONT></B></DIV>
+        .img-fflch { max-height: 55px; width: auto; display: block; }
+        .img-usp { max-height: 40px; width: auto; display: block; }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1>Servi&ccedil;o de Biblioteca e Documenta&ccedil;&atilde;o da <A HREF="http://www.fflch.usp.br" TARGET="_BLANK">FFLCH-USP</A></FONT></FONT></DIV>
+        /* Main */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+        }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1>Se&ccedil;&atilde;o
-T&eacute;cnica de Inform&aacute;tica da <A HREF="http://www.fflch.usp.br" TARGET="_BLANK">FFLCH-USP</A></FONT></FONT></DIV>
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-top: 5px solid var(--usp-blue);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 750px;
+            width: 100%;
+            padding: 2.5rem;
+            align-self: flex-start;
+        }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1><A HREF="http://www.iluminuras.com.br/" TARGET="_BLANK">Editora
-Iluminuras</A></FONT></FONT></DIV>
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #eef2fb;
+            color: var(--usp-blue);
+            border: 1px solid #c9d4ee;
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1><A HREF="http://www.uol.com.br/fol/" TARGET="_BLANK">Folha
-de S&atilde;o Paulo</A></FONT></FONT></DIV>
+        .badge-icon {
+            width: 8px;
+            height: 8px;
+            background-color: var(--usp-blue);
+            border-radius: 50%;
+        }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1><A HREF="http://www.poesia.com/dp/index.htm" TARGET="_BLANK">Diario
-de Poes&iacute;a</A></FONT></FONT></DIV>
+        .title {
+            font-size: 1.85rem;
+            color: var(--usp-blue);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1><A HREF="http://www.usp.br/geral/ccs/revistausp/" TARGET="_BLANK">Revista
-USP</A></FONT></FONT></DIV>
+        .lead-text {
+            font-size: 1.05rem;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
 
-<DIV ALIGN=right><FONT FACE="Courier New,Courier"><FONT SIZE=-1><A HREF="http://www.usp.br/geral/cultura/radio2a.html" TARGET="_BLANK">R&aacute;dio
-USP</A></FONT></FONT></DIV>
+        .info-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--usp-blue);
+            border-radius: 0 6px 6px 0;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.75rem;
+        }
 
-</TD></TR></TABLE>
-</TD></TR></TABLE>
+        .info-box h2 {
+            font-size: 1rem;
+            color: var(--usp-blue);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
 
-</BODY>
-</HTML>
+        .info-box ul {
+            padding-left: 1.2rem;
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        .info-box li { margin-bottom: 0.4rem; }
+        .info-box li:last-child { margin-bottom: 0; }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--usp-blue);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .site-list {
+            list-style: none;
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .site-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1.1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--usp-blue);
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .site-list a:hover {
+            border-color: var(--usp-blue);
+            background-color: #f8fafc;
+        }
+
+        .site-list a::after {
+            content: "→";
+            color: var(--text-muted);
+        }
+
+        .muted {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--usp-blue);
+            color: #ffffff;
+            text-align: center;
+            padding: 1.25rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .header-container { gap: 1rem; }
+            .card { padding: 1.5rem; }
+            .title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="https://www.fflch.usp.br">
+                <img src="/_assets/images/logo_fflch.png" alt="Faculdade de Filosofia, Letras e Ciências Humanas - FFLCH USP" class="img-fflch">
+            </a>
+            <a href="https://www.usp.br">
+                <img src="/_assets/images/usp.png" alt="Universidade de São Paulo - USP" class="img-usp">
+            </a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="card">
+
+            <div class="badge">
+                <span class="badge-icon"></span>
+                <span>Acervo de páginas estáticas</span>
+            </div>
+
+            <h1 class="title">Páginas Estáticas da FFLCH</h1>
+
+            <p class="lead-text">
+                Este servidor reúne sites estáticos de projetos, pesquisas e acervos
+                da Faculdade de Filosofia, Letras e Ciências Humanas da USP,
+                preservados e mantidos pela Seção Técnica de Informática (STI).
+            </p>
+
+            <div class="info-box">
+                <h2>Este conteúdo também é acessível pelos endereços</h2>
+                <ul>
+                    <li>projetos.fflch.usp.br</li>
+                    <li>pages.fflch.usp.br</li>
+                    <li>portal.fflch.usp.br</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">Sites disponíveis</h2>
+            <ul class="site-list" id="site-list">
+                <li class="muted">Carregando…</li>
+            </ul>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        © <span id="year">2026</span> FFLCH STI
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Lista as subpastas a partir do autoindex JSON do nginx (ver .docker/nginx.conf)
+        fetch('/_sites/')
+            .then(function (r) { return r.json(); })
+            .then(function (entries) {
+                var list = document.getElementById('site-list');
+                var sites = entries
+                    .filter(function (e) {
+                        return e.type === 'directory' && !/^[._]/.test(e.name);
+                    })
+                    .map(function (e) { return e.name; })
+                    .sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+
+                list.innerHTML = '';
+                if (!sites.length) {
+                    list.innerHTML = '<li class="muted">Nenhum site publicado.</li>';
+                    return;
+                }
+                sites.forEach(function (name) {
+                    var li = document.createElement('li');
+                    var a = document.createElement('a');
+                    a.href = '/' + encodeURIComponent(name) + '/';
+                    a.textContent = name;
+                    li.appendChild(a);
+                    list.appendChild(li);
+                });
+            })
+            .catch(function () {
+                document.getElementById('site-list').innerHTML =
+                    '<li class="muted">Não foi possível carregar a lista de sites.</li>';
+            });
+    </script>
+
+</body>
+</html>
